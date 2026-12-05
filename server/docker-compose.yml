@@ -14,13 +14,13 @@ services:
             host: mysql
             port: 3306
             user: root
-            password: prisma
+            password: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in the environment}
             migrations: true
   mysql:
     image: mysql:5.7
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: prisma
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in the environment}
     volumes:
       - mysql:/var/lib/mysql
 volumes:
